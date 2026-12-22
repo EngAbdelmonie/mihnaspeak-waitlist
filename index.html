@@ -28,7 +28,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <title>MihnaSpeak — مهنتي تتكلم | إنجليزية عامة وتخصصية بالعربي</title>
-<meta name="description" content="قائمة انتظار MihnaSpeak: إنجليزية عامة وتخصصية بالعربي، محادثة وتظليل وكلمات أساسية. سجّل اهتمامك واختر شريحتك.">
+<meta name="description" content="قائمة انتظار MihnaSpeak: إنجليزية عامة وتخصصية بالعربي، محادثة وتظليل وكلمات أساسية. نزّل ملف «محادثاتك الأولى بالإنجليزية» مجانًا وسجّل اهتمامك.">
 <style>
   :root{
     --navy:#0b1f3a; --navy2:#122c52; --gold:#c9a227; --gold-soft:#f3e5bb;
@@ -134,6 +134,22 @@
   footer{margin-top:40px; border-top:1px solid var(--line); padding-top:18px;
     font-size:13.5px; color:var(--muted); text-align:center}
   footer b{color:var(--navy)}
+
+  /* بطاقة تنزيل الملف المجاني — فوق نموذج التسجيل (اعتماد مالك 2026-12-22) */
+  .pdf-card{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%); color:#fff;
+    border:2px solid var(--gold); border-radius:20px; padding:22px 18px; margin-bottom:18px;
+    text-align:center; box-shadow:0 10px 30px rgba(11,31,58,.18)}
+  .pdf-card .pdf-badge{display:inline-block; border:1px solid var(--gold); color:var(--gold-soft);
+    border-radius:999px; padding:2px 14px; font-size:13px; font-weight:700; margin-bottom:10px}
+  .pdf-card h3{font-size:22px; line-height:1.5; margin-bottom:6px}
+  .pdf-card h3 .gold{color:var(--gold)}
+  .pdf-card p{font-size:15.5px; color:#dbe5f3; max-width:480px; margin:0 auto}
+  .pdf-download{display:inline-flex; align-items:center; gap:10px; margin-top:16px;
+    background:var(--gold); color:var(--navy); font-weight:800; font-size:18px;
+    text-decoration:none; padding:15px 30px; border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .pdf-download:active{transform:translateY(1px)}
+  .pdf-meta{margin-top:12px; font-size:13.5px; color:#b9c9de}
 </style>
 </head>
 <body>
@@ -214,7 +230,19 @@
 
   <section id="waitlist" aria-labelledby="formTitle">
     <h2 id="formTitle"><span class="bar"></span>سجّل في قائمة الانتظار</h2>
-    <p class="lead">دقيقة واحدة. تسجيلك يساعدنا نقرر أي باب نُطلق أولًا، ونراسلك عند فتح التجربة.</p>
+    <p class="lead">نزّل الملف المجاني فورًا، وبعدها دقيقة واحدة للتسجيل: تسجيلك يساعدنا نقرر أي باب نُطلق أولًا، ونراسلك عند فتح التجربة.</p>
+
+
+    <div class="pdf-card" id="pdfDownloadCard">
+      <span class="pdf-badge">ملف مجاني — تنزيل مباشر بلا تسجيل</span>
+      <h3>«محادثاتك الأولى <span class="gold">بالإنجليزية</span>»</h3>
+      <p>١٠ مواقف من حياتك اليومية: عبارات وحوار قصير وتمرين في كل موقف، مع رمز QR يفتح الدرس في التطبيق بالصوت والتظليل. خده معاك على موبايلك وارجع له أي وقت.</p>
+      <a class="pdf-download" id="pdfDownloadBtn" href="mihnaspeak-first-conversations-2026-12-22.pdf" download="mihnaspeak-first-conversations-2026-12-22.pdf">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        نزّل الملف المجاني PDF
+      </a>
+      <p class="pdf-meta">١٣ صفحة · حوالي ١٦٠ كيلوبايت · يفتح على أي موبايل — وبعده سجّل تحت لو عايز توصلك التجربة أول ما تفتح.</p>
+    </div>
 
     <div class="form-card">
       <form id="waitlistForm" method="post" novalidate>
@@ -301,9 +329,6 @@
   <footer>
     <p><b dir="ltr">MihnaSpeak</b> — مهنتي تتكلم | إنجليزية عامة وتخصصية بالعربي</p>
     <p>صفحة قائمة انتظار لقياس الاهتمام قبل الإطلاق — لا بيع ولا اشتراك ولا سعر معلن حتى الآن.</p>
-    <p>عندك سؤال؟ <a href="https://wa.me/201156307605?text=%D8%A3%D9%86%D8%A7%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%85%D9%87%D9%86%D8%AA%D9%8A%20%D8%AA%D8%AA%D9%83%D9%84%D9%85" target="_blank" rel="noopener">كلّمنا على واتساب</a></p>
-    <p>من مشاريعنا أيضًا: <a href="https://engabdelmonie.github.io/">بوابة كل المشاريع</a> · <a href="https://thiqaacademy.com/">أكاديمية ثقة</a> · <a href="https://engabdelmonie.github.io/khaffan/">خفّان Khaffan</a></p>
-  <p>نستخدم عدّاد زيارات من Cloudflare لمعرفة عدد زيارات صفحاتنا ومشاهداتها، ومن أين جاء الزوار عمومًا (البلد والموقع المُحيل ونوع الجهاز والمتصفح وسرعة تحميل الصفحة)، لتحسين صفحاتنا. هذا العدّاد لا يستخدم كوكيز ولا يعرّفك شخصيًا ولا يتتبعك عبر مواقع أخرى. إن أرسلت بياناتك في نموذج قائمة انتظار أو تواصل، فتلك البيانات منفصلة عن عدّاد الزيارات وتُستخدم للغرض المذكور في النموذج.</p>
   </footer>
 </main>
 
@@ -440,10 +465,24 @@ document.getElementById('againBtn').addEventListener('click', () => {
 });
 
 
+
+/* عدّاد تنزيل الملف المجاني — منفصل تمامًا عن عدّاد التسجيلات.
+   يرسل فقط وسم المصدر (src/utm) لقياس أي منشور جاب التنزيل.
+   لا بيانات شخصية، ولا يعطّل التنزيل لو فشل الإرسال. */
+const DOWNLOAD_ENDPOINT = 'https://mihnaspeak-waitlist.abdelmoniemdarwish2020.workers.dev/download';
+document.getElementById('pdfDownloadBtn').addEventListener('click', () => {
+  try {
+    const payload = JSON.stringify({ file: 'first-conversations', tracking: trackingParams() });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(DOWNLOAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+    } else {
+      fetch(DOWNLOAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch (e) { /* التنزيل يكمل مهما حصل */ }
+});
+
 /* أداة مراجعة محلية فقط: window.mihnaExport() تعيد تسجيلات الوضع التجريبي */
 window.mihnaExport = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 </script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1848a125f59494fb7074512798741d3"}'></script><!-- End Cloudflare Web Analytics -->
-<script defer src="consent-banner.js"></script>
 </body>
 </html>
