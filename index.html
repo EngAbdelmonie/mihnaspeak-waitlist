@@ -244,6 +244,17 @@
       <p class="pdf-meta">١٣ صفحة · حوالي ١٦٠ كيلوبايت · يفتح على أي موبايل — وبعده سجّل تحت لو عايز توصلك التجربة أول ما تفتح.</p>
     </div>
 
+    <div class="pdf-card" id="phonicsDownloadCard">
+      <span class="pdf-badge">ملف مجاني — تنزيل مباشر بلا تسجيل</span>
+      <h3>«فونكس <span class="gold">مهنتي</span>»</h3>
+      <p>١٦ قاعدة نطق إنجليزية بالعربي البسيط: شرح لحركة الفم، ٥ أمثلة من الشغل والحياة بمعناها ونطقها، جملة تقولها بصوت عالٍ، وتمرين صغير في كل قاعدة.</p>
+      <a class="pdf-download" id="phonicsDownloadBtn" href="mihnaspeak-phonics-2026-12-23.pdf" download="mihnaspeak-phonics-2026-12-23.pdf">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        نزّل ملف الفونكس PDF
+      </a>
+      <p class="pdf-meta">١٩ صفحة · يفتح على أي موبايل — قاعدة واحدة في اليوم تكفي.</p>
+    </div>
+
     <div class="form-card">
       <form id="waitlistForm" method="post" novalidate>
         <fieldset>
@@ -473,6 +484,18 @@ const DOWNLOAD_ENDPOINT = 'https://mihnaspeak-waitlist.abdelmoniemdarwish2020.wo
 document.getElementById('pdfDownloadBtn').addEventListener('click', () => {
   try {
     const payload = JSON.stringify({ file: 'first-conversations', tracking: trackingParams() });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(DOWNLOAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+    } else {
+      fetch(DOWNLOAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch (e) { /* التنزيل يكمل مهما حصل */ }
+});
+
+/* عدّاد تنزيل ملف الفونكس — منفصل عن عدّاد المحادثات والتسجيلات */
+document.getElementById('phonicsDownloadBtn').addEventListener('click', () => {
+  try {
+    const payload = JSON.stringify({ file: 'phonics', tracking: trackingParams() });
     if (navigator.sendBeacon) {
       navigator.sendBeacon(DOWNLOAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
     } else {
