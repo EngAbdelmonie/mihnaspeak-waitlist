@@ -504,6 +504,19 @@ document.getElementById('phonicsDownloadBtn').addEventListener('click', () => {
   } catch (e) { /* التنزيل يكمل مهما حصل */ }
 });
 
+/* عدّاد زيارة الصفحة — مرة واحدة عند التحميل، منفصل عن التسجيلات والتنزيلات.
+   يرسل فقط وسم المصدر (src/utm) لقياس أي منشور جاب الزيارة.
+   لا بيانات شخصية، ولا يعطّل الصفحة لو فشل الإرسال. */
+const VISIT_ENDPOINT = 'https://mihnaspeak-waitlist.abdelmoniemdarwish2020.workers.dev/visit';
+try {
+  const visitPayload = JSON.stringify({ tracking: trackingParams() });
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon(VISIT_ENDPOINT, new Blob([visitPayload], { type: 'text/plain;charset=UTF-8' }));
+  } else {
+    fetch(VISIT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: visitPayload, keepalive: true }).catch(() => {});
+  }
+} catch (e) { /* الصفحة تكمل مهما حصل */ }
+
 /* أداة مراجعة محلية فقط: window.mihnaExport() تعيد تسجيلات الوضع التجريبي */
 window.mihnaExport = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 </script>
