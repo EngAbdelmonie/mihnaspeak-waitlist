@@ -255,6 +255,29 @@
       <p class="pdf-meta">١٩ صفحة · يفتح على أي موبايل — قاعدة واحدة في اليوم تكفي.</p>
     </div>
 
+
+    <div class="pdf-card" id="grammarDownloadCard">
+      <span class="pdf-badge">ملف مجاني — تنزيل مباشر بلا تسجيل</span>
+      <h3>«قواعد مهنتي — <span class="gold">الأساسيات A1</span>»</h3>
+      <p>أول ١٦ قاعدة إنجليزية تحتاجها من الصفر: شرح بالعربي البسيط، ٥ أمثلة من الحياة والشغل بترجمتها، وتمرين صغير بإجابته في كل قاعدة.</p>
+      <a class="pdf-download" id="grammarDownloadBtn" href="mihnaspeak-grammar-a1-2026-12-23.pdf" download="mihnaspeak-grammar-a1-2026-12-23.pdf">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        نزّل ملف القواعد PDF
+      </a>
+      <p class="pdf-meta">١٩ صفحة · مستوى A1 · يفتح على أي موبايل — قاعدة واحدة في اليوم تكفي.</p>
+    </div>
+
+    <div class="pdf-card" id="egyptianDownloadCard" dir="ltr" lang="en">
+      <span class="pdf-badge">Free file — direct download, no signup</span>
+      <h3>«Speak <span class="gold">Egyptian</span> from day one»</h3>
+      <p>12 everyday topics for visitors and new learners: greetings, cafe, shopping, transport and more — each dialogue in Arabic, Franco pronunciation and clear English meaning, with a small exercise.</p>
+      <a class="pdf-download" id="egyptianDownloadBtn" href="mihnaspeak-speak-egyptian-2026-12-23.pdf" download="mihnaspeak-speak-egyptian-2026-12-23.pdf">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download the Speak Egyptian PDF
+      </a>
+      <p class="pdf-meta">15 pages · opens on any phone — one topic a day is enough.</p>
+    </div>
+
     <div class="form-card">
       <form id="waitlistForm" method="post" novalidate>
         <fieldset>
@@ -502,6 +525,31 @@ document.getElementById('phonicsDownloadBtn').addEventListener('click', () => {
       fetch(DOWNLOAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
     }
   } catch (e) { /* التنزيل يكمل مهما حصل */ }
+});
+
+/* عدّاد تنزيل ملف القواعد — منفصل عن عدّادات المحادثات والفونكس والتسجيلات */
+document.getElementById('grammarDownloadBtn').addEventListener('click', () => {
+  try {
+    const payload = JSON.stringify({ file: 'grammar-a1', tracking: trackingParams() });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(DOWNLOAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+    } else {
+      fetch(DOWNLOAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch (e) { /* التنزيل يكمل مهما حصل */ }
+});
+
+
+/* Speak Egyptian download counter — separate from other files and signups */
+document.getElementById('egyptianDownloadBtn').addEventListener('click', () => {
+  try {
+    const payload = JSON.stringify({ file: 'speak-egyptian', tracking: trackingParams() });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(DOWNLOAD_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+    } else {
+      fetch(DOWNLOAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch (e) { /* download continues regardless */ }
 });
 
 /* عدّاد زيارة الصفحة — مرة واحدة عند التحميل، منفصل عن التسجيلات والتنزيلات.
